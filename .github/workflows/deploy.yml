@@ -1,0 +1,25 @@
+name: Config Validator Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Config
+        run: python validation_runner.py
+
+      - name: Deploy
+        run: chmod +x deploy.sh && ./deploy.sh
